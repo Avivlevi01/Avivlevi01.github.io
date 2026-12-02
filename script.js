@@ -56,7 +56,7 @@
     'p.code': 'View code on GitHub',
     'p2.wip': 'In progress',
     'p2.d': 'A two-player card game in Python, inspired by Dominion. Two buying strategies compete, and over 10,000 games the one that buys the most expensive card won about 87%. Built with the Strategy pattern, with 21 tests run by GitHub Actions.',
-    'p4.d': 'A private web app for friends to track fitness personal records: log weight, reps, time and distance, see a progress chart that flags new personal bests, a per-exercise leaderboard and a workout timer. Built with FastAPI and PostgreSQL in a single Docker container, with Alembic migrations, pytest and ruff checks that run automatically in GitHub Actions (including nightly), a daily database backup that is verified by an automatic restore, invite-code registration and a bilingual UI with RTL support.',
+    'p4.d': 'A private web app for friends to track fitness personal records: log weight, reps, time and distance, see a progress chart that flags new personal bests, a per-exercise leaderboard and a workout timer. Built with FastAPI and PostgreSQL in a single Docker container, with Alembic migrations, pytest and ruff checks that run automatically in GitHub Actions (including nightly), a daily database backup that is verified by an automatic restore, a demo community of 14 simulated users (tagged BOT), invite-code registration and a bilingual UI with RTL support.',
     'p3.d': 'Final project for a machine learning course at the University of Innsbruck (Erasmus+), built together with a classmate. A comparison of a CNN and logistic regression for classifying sign language into 36 classes.',
     'p3.priv': 'Code is private for academic integrity',
     'more.t': 'More from my notebook',
