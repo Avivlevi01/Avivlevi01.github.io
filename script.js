@@ -32,7 +32,7 @@
     'about.who': 'Full-Stack Developer · B.Sc. Computer Science, HIT',
     'about.p1': 'I’m Aviv, a developer who loves challenges, people and solving problems. I completed a B.Sc. in Computer Science at HIT (GPA 85+), including an Erasmus+ semester at the University of Innsbruck in Austria.',
     'about.p2': 'Before I started developing, I worked at the heart of mission-critical systems: managing network incidents in the IDF Intelligence Corps and in an operations center at the Ministry of National Security. There I learned responsibility, precision and working under pressure — and that’s what I bring to software development.',
-    'about.p3': 'I don’t have professional development experience yet, and I’m upfront about it. What I do have: a strong foundation, a real portfolio on GitHub, and a huge drive to learn and make an impact.',
+    'about.p3': 'I love taking an idea and turning it into something that really works. What I bring with me: a strong foundation, a real portfolio on GitHub, and a huge drive to learn and make an impact.',
     'vision.t': 'The vision',
     'vision.q': 'The world is evolving, and I want to evolve with it. I see today’s era as an opportunity to create bigger things, and I’m here to move forward with progress and create value.',
     'vision.s': 'This is only the beginning. The sky is the limit.',
