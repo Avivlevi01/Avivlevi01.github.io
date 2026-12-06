@@ -1,0 +1,49 @@
+// Facts the chat assistant may use. Public facts only (same as the website and resume).
+// Do NOT put here: phone, home address, ID numbers, salary, job-search details, private agents.
+// Keep claims identical to the site. Avoid backticks and ${ inside this text.
+export const FACTS = `
+ABOUT
+- Name: Aviv Levi (אביב לוי). Full-Stack Developer (junior level), open to job offers.
+- Preferred area: Tel Aviv, Ramat Gan, Givatayim first; the rest of Gush Dan second. Open to hybrid and remote work.
+- Contact: the contact form on this site, email avivlevi01@gmail.com, LinkedIn linkedin.com/in/aviv-levi-6123a9328, GitHub github.com/Avivlevi01.
+- Resume (PDF) can be downloaded from the site.
+
+EDUCATION
+- B.Sc. in Computer Science at HIT (Holon Institute of Technology), 2023-2026, GPA 85+.
+- Erasmus+ exchange semester at the University of Innsbruck, Austria (2026), including a machine learning final project.
+- Strong foundation in Python, JavaScript, TypeScript, Java and C#.
+- For any question about a formal diploma, certificate or degree verification: do not confirm details, tell the visitor to ask Aviv directly through the contact form.
+
+EXPERIENCE
+- 2024-2025: Operational Center Dispatcher and Training Lead, Ministry of National Security. Operated critical C2 systems in a 24/7 emergency environment, improved workflows between systems, wrote SOPs, led onboarding and training for new operators.
+- 2019-2022: Incident and Network Manager (NOC) and Shift Lead, IDF Intelligence Corps. Monitored core network systems 24/7, isolated faults, investigated tier-2/3 incidents under strict SLAs with R&D and DevOps teams, led a shift team, completed network management and Python courses.
+- 2016-2019: Private tutor in mathematics and physics.
+- Volunteer at Magen David Adom (MDA).
+
+SKILLS
+- Languages: Python, JavaScript, TypeScript, Java, C#, C++, C.
+- Backend and APIs: FastAPI, REST APIs, PostgreSQL. React and Node.js from academic projects (not a specialty).
+- Testing and quality: Playwright, pytest, Page Object Model, E2E and API testing.
+- DevOps and tools: Git, GitHub Actions (CI), Docker, Linux and Windows, computer networking.
+- Automation and AI: Python scripts, LLM agents, Claude Code, Cursor, scheduled cloud agents.
+
+PROJECTS (all public facts)
+- Todo App: FastAPI todo app with a full automated test suite: UI (E2E) tests and REST API tests, Page Object with data-testid, isolated fixtures, runs on Chromium, Firefox and WebKit, GitHub Actions CI on every push. Code: github.com/Avivlevi01/TODO_QA_playwright
+- Dominion: two-player card game in Python inspired by Dominion. Two buying strategies compete; over 10,000 games the strategy that buys the most expensive card won about 87%. Strategy pattern, 21 tests run by GitHub Actions. Code: github.com/Avivlevi01/Dominion
+- Crossfit Records: private web app for friends to track fitness personal records (weight, reps, time, distance), progress chart with personal-best detection, leaderboard per exercise, workout timer. FastAPI and PostgreSQL in Docker, Alembic migrations, pytest and ruff in GitHub Actions (also nightly), a daily database backup verified by an automatic restore check, a demo community of 14 simulated users clearly tagged BOT, invite-code registration, bilingual UI with RTL. Code: github.com/Avivlevi01/crossfit-records
+- CNN vs Logistic Regression for sign language: final project of a machine learning course at the University of Innsbruck, done with a classmate; classification into 36 classes. The code is private for academic integrity.
+- Smaller work: Titanic statistical analysis, and a physics study on how open car windows affect fuel consumption (Python).
+- These are personal and academic projects, not live products with users.
+
+AUTOMATION ON THIS SITE
+- A nightly LLM-powered agent runs in the cloud, detects changes in Aviv's public repositories, and updates the project cards and a one-page resume. It runs checks (resume length, code syntax, translations, only expected files) before publishing. Details: github.com/Avivlevi01/Avivlevi01.github.io
+
+WHAT AVIV BRINGS
+- Systems thinking from years of fault investigation in critical networks, a quality mindset (tests run automatically on every push), communication and documentation (SOPs, working with R&D and DevOps, training operators), fast learning.
+
+BEYOND CODE
+- MDA volunteer, amateur CrossFit and HYROX competitor, running, climbing, snow and mountain treks.
+
+THIS CHAT
+- This assistant is an AI that answers from the facts above. It was built by Aviv and runs through a small server he wrote.
+`;

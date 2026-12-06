@@ -4,6 +4,8 @@
   /* ================= CONFIG ================= */
   const EMAIL = 'avivlevi01@gmail.com';
   const WA_NUMBER = '972527503577';
+  // Chat assistant: URL of the small server (Cloudflare Worker in chat-worker/). Empty = chat button stays hidden.
+  const CHAT_ENDPOINT = '';
   // Optional: paste a Formspree (or similar) endpoint here, e.g. 'https://formspree.io/f/xxxxxxx'
   // to receive messages straight to your inbox without opening the visitor's mail app.
   const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwnKayP6BIgAChKBg3mqEMS649JdTRqzwxejbIA4qgGAioXt-QriwD7bB8v_7bne7Vx3Q/exec';   // owner's Google Apps Script web app: emails the message; falls back to mailto: if it fails
@@ -100,6 +102,8 @@
     'c.sub': 'Looking for a junior full-stack developer who learns fast, takes ownership and comes from a mission-critical background? I’d love to hear about the role and the team. Leave your details and I’ll get back to you.',
     'f.name': 'Full name', 'f.company': 'Company (optional)', 'f.email': 'Email', 'f.msg': 'Message',
     'f.send': 'Send by email', 'f.wa': 'Send on WhatsApp',
+    'chat.title': 'Aviv’s assistant (AI bot)', 'chat.send': 'Send', 'chat.fab': 'Ask about Aviv',
+    'chat.note': 'An AI bot that answers from information about Aviv, and it can make mistakes. For exact details, use the contact form.',
     'sc.k': 'The next summit', 'sc.t': 'A team that dares to climb higher',
     foot: 'Hand-built, inspired by the Alps'
   };
@@ -112,6 +116,13 @@
       sent: 'ההודעה נשלחה, תודה! אחזור אליך בהקדם.',
       fail: 'משהו השתבש. אפשר לכתוב לי ישירות ל-' + EMAIL,
       copied: 'הועתק!',
+      chatPh: 'כתבו שאלה על אביב...',
+      chatHello: 'שלום! אני בוט AI שעונה על שאלות על אביב: פרויקטים, ניסיון וכישורים. מה תרצו לדעת?',
+      chatChips: ['אילו פרויקטים בנית?', 'מה הניסיון שלך?', 'איך יוצרים קשר?'],
+      chatThinking: 'חושב...',
+      chatRate: 'שאלתם הרבה בזמן קצר. נסו שוב בעוד דקה.',
+      chatDaily: 'הבוט הגיע למכסה היומית. אפשר לפנות לאביב בטופס יצירת הקשר למטה.',
+      chatFail: 'משהו השתבש. אפשר לפנות לאביב בטופס יצירת הקשר למטה, או במייל ' + EMAIL,
       subject: (n) => 'פנייה מאתר התדמית' + (n ? ' – ' + n : ''),
       wa: (n, c, m) => 'שלום אביב, ' + (n ? 'אני ' + n + (c ? ' מ-' + c : '') + '. ' : 'ראיתי את האתר שלך. ') + (m || 'אשמח לשוחח.')
     },
@@ -122,6 +133,13 @@
       sent: 'Message sent, thank you! I’ll get back to you soon.',
       fail: 'Something went wrong. You can email me directly at ' + EMAIL,
       copied: 'Copied!',
+      chatPh: 'Ask a question about Aviv...',
+      chatHello: 'Hi! I’m an AI bot that answers questions about Aviv: projects, experience and skills. What would you like to know?',
+      chatChips: ['What projects did you build?', 'What is your experience?', 'How can I contact you?'],
+      chatThinking: 'Thinking...',
+      chatRate: 'You asked a lot in a short time. Please try again in a minute.',
+      chatDaily: 'The bot reached its daily limit. You can reach Aviv through the contact form below.',
+      chatFail: 'Something went wrong. You can reach Aviv through the contact form below, or by email at ' + EMAIL,
       subject: (n) => 'Message from your portfolio' + (n ? ' – ' + n : ''),
       wa: (n, c, m) => 'Hi Aviv, ' + (n ? 'I’m ' + n + (c ? ' from ' + c : '') + '. ' : 'I saw your portfolio. ') + (m || 'I’d love to chat.')
     }
@@ -144,6 +162,7 @@
     $('#langBtn').textContent = T[next].btn;
     safe(() => localStorage.setItem('lang', next));
     $('#formStatus').textContent = '';
+    chatRefresh();
   }
 
   $('#langBtn').addEventListener('click', () => applyLang(lang === 'he' ? 'en' : 'he'));
@@ -499,4 +518,73 @@
     const text = T[lang].wa(val('name'), val('company'), val('message'));
     window.open('https://wa.me/' + WA_NUMBER + '?text=' + encodeURIComponent(text), '_blank', 'noopener');
   });
+
+  /* ================= Chat assistant ================= */
+  // The browser never holds the API key: it only talks to the small server (CHAT_ENDPOINT),
+  // which checks the request, adds the facts about Aviv and calls the model.
+  // All text is inserted with textContent, never innerHTML.
+  var chatReady = false;
+  function chatRefresh() {
+    if (!chatReady) return;
+    $('#chatInput').placeholder = T[lang].chatPh;
+    const chips = $('#chatChips');
+    chips.textContent = '';
+    if (!chatHistory.length) T[lang].chatChips.forEach((q) => {
+      const b = document.createElement('button'); b.type = 'button'; b.className = 'chat-chip'; b.textContent = q;
+      b.addEventListener('click', () => chatAsk(q)); chips.appendChild(b);
+    });
+    const first = $('#chatLog .bot[data-hello]');
+    if (first && chatHistory.length === 0) first.textContent = T[lang].chatHello;
+  }
+  var chatHistory = [];
+  let chatBusy = false;
+
+  function chatBubble(cls, text) {
+    const d = document.createElement('div');
+    d.className = 'bubble ' + cls; d.textContent = text;
+    const log = $('#chatLog'); log.appendChild(d); log.scrollTop = log.scrollHeight;
+    return d;
+  }
+
+  async function chatAsk(text) {
+    text = String(text || '').trim().slice(0, 400);
+    if (!text || chatBusy) return;
+    chatBusy = true; $('#chatSend').disabled = true; $('#chatChips').textContent = '';
+    chatBubble('me', text);
+    const wait = chatBubble('bot wait', T[lang].chatThinking);
+    const ctrl = new AbortController(), timer = setTimeout(() => ctrl.abort(), 25000);
+    try {
+      const res = await fetch(CHAT_ENDPOINT, { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: chatHistory.concat({ role: 'user', content: text }) }) });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok || !data.reply) {
+        wait.className = 'bubble bot err';
+        wait.textContent = data.error === 'rate_limit' ? T[lang].chatRate : data.error === 'daily_limit' ? T[lang].chatDaily : T[lang].chatFail;
+      } else {
+        chatHistory.push({ role: 'user', content: text }, { role: 'assistant', content: data.reply });
+        chatHistory = chatHistory.slice(-10);
+        wait.className = 'bubble bot'; wait.textContent = data.reply;
+      }
+    } catch (_) { wait.className = 'bubble bot err'; wait.textContent = T[lang].chatFail; }
+    clearTimeout(timer);
+    chatBusy = false; $('#chatSend').disabled = false; $('#chatInput').focus();
+    $('#chatLog').scrollTop = $('#chatLog').scrollHeight;
+  }
+
+  if (CHAT_ENDPOINT) {
+    const box = $('#chat'), panel = $('#chatPanel'), fab = $('#chatFab'), input = $('#chatInput');
+    box.hidden = false; chatReady = true;
+    const setOpen = (open) => {
+      panel.hidden = !open; fab.setAttribute('aria-expanded', String(open));
+      if (open) {
+        if (!$('#chatLog').children.length) { chatBubble('bot', T[lang].chatHello).dataset.hello = '1'; chatRefresh(); }
+        input.focus();
+      } else fab.focus();
+    };
+    fab.addEventListener('click', () => setOpen(panel.hidden));
+    $('#chatClose').addEventListener('click', () => setOpen(false));
+    panel.addEventListener('keydown', (e) => { if (e.key === 'Escape') setOpen(false); });
+    $('#chatForm').addEventListener('submit', (e) => { e.preventDefault(); const v = input.value; input.value = ''; chatAsk(v); });
+    chatRefresh();
+  }
 })();

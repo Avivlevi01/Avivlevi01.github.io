@@ -13,3 +13,8 @@ CLAUDE.md
 # Remotion project that renders the skills explainer video (node_modules, renders)
 /skills-demo/
 /מכתב המלצה*.pdf
+
+# Chat worker: dependencies and local build output
+/chat-worker/node_modules/
+/chat-worker/.wrangler/
+/chat-worker/dist/

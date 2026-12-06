@@ -1,0 +1,27 @@
+name = "aviv-chat"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+
+# Limits. Change here, then deploy again.
+[vars]
+MODEL = "claude-haiku-5-5"
+MAX_OUTPUT_TOKENS = "350"
+MAX_MESSAGES = "10"
+MAX_CHARS = "400"
+DAILY_LIMIT = "250"
+
+# Site-wide daily counter. Create it once:  npx wrangler kv namespace create KV
+# then paste the printed id below.
+[[kv_namespaces]]
+binding = "KV"
+id = "PASTE_KV_ID_HERE"
+
+# Per-visitor limit: 8 questions per 60 seconds per IP.
+[[ratelimits]]
+name = "RL"
+namespace_id = "1001"
+  [ratelimits.simple]
+  limit = 8
+  period = 60
+
+# The secret API key is NOT here. Set it with:  npx wrangler secret put ANTHROPIC_API_KEY
