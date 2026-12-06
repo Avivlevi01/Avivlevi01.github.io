@@ -3,7 +3,7 @@
 // Keep claims identical to the site. Avoid backticks and ${ inside this text.
 export const FACTS = `
 ABOUT
-- Name: Aviv Levi (אביב לוי). Full-Stack Developer (junior level), open to job offers.
+- Name: Aviv Levi (אביב לוי). Full-Stack Developer, open to job offers.
 - Preferred area: Tel Aviv, Ramat Gan, Givatayim first; the rest of Gush Dan second. Open to hybrid and remote work.
 - Contact: the contact form on this site, email avivlevi01@gmail.com, LinkedIn linkedin.com/in/aviv-levi-6123a9328, GitHub github.com/Avivlevi01.
 - Resume (PDF) can be downloaded from the site.
