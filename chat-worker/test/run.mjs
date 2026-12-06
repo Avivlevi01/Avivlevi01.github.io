@@ -32,7 +32,7 @@ const check = (name, ok) => { console.log((ok ? 'PASS ' : 'FAIL ') + name); if (
 let r = await call(msg('מה הפרויקטים של אביב?'));
 let j = await r.json();
 check('valid question returns the reply', r.status === 200 && j.reply === 'mock answer');
-check('system prompt holds the facts and rules', lastBody.system.includes('Dominion') && lastBody.system.includes('ONLY the facts'));
+check('system prompt holds the facts and rules', lastBody.system.includes('Dominion') && lastBody.system.includes('ONLY the FACTS'));
 check('answer size capped', lastBody.max_tokens === 600);
 check('CORS header only for allowed origin', r.headers.get('Access-Control-Allow-Origin') === ORIGIN);
 

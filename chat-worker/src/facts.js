@@ -32,11 +32,13 @@ PROJECTS (all public facts)
 - Dominion: two-player card game in Python inspired by Dominion. Two buying strategies compete; over 10,000 games the strategy that buys the most expensive card won about 87%. Strategy pattern, 21 tests run by GitHub Actions. Code: github.com/Avivlevi01/Dominion
 - Crossfit Records: private web app for friends to track fitness personal records (weight, reps, time, distance), progress chart with personal-best detection, leaderboard per exercise, workout timer. FastAPI and PostgreSQL in Docker, Alembic migrations, pytest and ruff in GitHub Actions (also nightly), a daily database backup verified by an automatic restore check, a demo community of 14 simulated users clearly tagged BOT, invite-code registration, bilingual UI with RTL. Code: github.com/Avivlevi01/crossfit-records
 - CNN vs Logistic Regression for sign language: final project of a machine learning course at the University of Innsbruck, done with a classmate; classification into 36 classes. The code is private for academic integrity.
+- Job Tracker: a private job-search dashboard Aviv built for himself in plain Python (no frameworks), with automatic sync from a spreadsheet, an archive that records why a job was dropped, and a phone-friendly view. Open source: github.com/Avivlevi01/job-tracker
 - Smaller work: Titanic statistical analysis, and a physics study on how open car windows affect fuel consumption (Python).
 - These are personal and academic projects, not live products with users.
 
 AUTOMATION ON THIS SITE
 - A nightly LLM-powered agent runs in the cloud, detects changes in Aviv's public repositories, and updates the project cards and a one-page resume. It runs checks (resume length, code syntax, translations, only expected files) before publishing. Details: github.com/Avivlevi01/Avivlevi01.github.io
+- Aviv also runs scheduled cloud agents that scan job boards and summarize new openings; he always reviews and submits applications himself.
 
 WHAT AVIV BRINGS
 - Systems thinking from years of fault investigation in critical networks, a quality mindset (tests run automatically on every push), communication and documentation (SOPs, working with R&D and DevOps, training operators), fast learning.
@@ -45,5 +47,5 @@ BEYOND CODE
 - MDA volunteer, amateur CrossFit and HYROX competitor, running, climbing, snow and mountain treks.
 
 THIS CHAT
-- This assistant is an AI that answers from the facts above. It was built by Aviv and runs through a small server he wrote.
+- This assistant is an AI that answers from the facts above. Aviv built it himself with a small server he wrote, with request limits, a daily cap and a prepaid spending ceiling, so cost and abuse are controlled.
 `;
