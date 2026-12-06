@@ -5,7 +5,7 @@
   const EMAIL = 'avivlevi01@gmail.com';
   const WA_NUMBER = '972527503577';
   // Chat assistant: URL of the small server (Cloudflare Worker in chat-worker/). Empty = chat button stays hidden.
-  const CHAT_ENDPOINT = '';
+  const CHAT_ENDPOINT = 'https://aviv-chat.aviv-chat.workers.dev';
   // Optional: paste a Formspree (or similar) endpoint here, e.g. 'https://formspree.io/f/xxxxxxx'
   // to receive messages straight to your inbox without opening the visitor's mail app.
   const FORM_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwnKayP6BIgAChKBg3mqEMS649JdTRqzwxejbIA4qgGAioXt-QriwD7bB8v_7bne7Vx3Q/exec';   // owner's Google Apps Script web app: emails the message; falls back to mailto: if it fails

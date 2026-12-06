@@ -9,7 +9,7 @@ ABOUT
 - Resume (PDF) can be downloaded from the site.
 
 EDUCATION
-- B.Sc. in Computer Science at HIT (Holon Institute of Technology), 2023-2026, GPA 85+.
+- Completed a B.Sc. in Computer Science at HIT (Holon Institute of Technology), studied 2023-2026, GPA 85+. Say "completed", never "is studying".
 - Erasmus+ exchange semester at the University of Innsbruck, Austria (2026), including a machine learning final project.
 - Strong foundation in Python, JavaScript, TypeScript, Java and C#.
 - For any question about a formal diploma, certificate or degree verification: do not confirm details, tell the visitor to ask Aviv directly through the contact form.
