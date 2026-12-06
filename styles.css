@@ -199,7 +199,6 @@ h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.15; font-weight: 800;
 .badge { position: absolute; inset-block-start: 14px; inset-inline-start: 14px; font-family: var(--mono); font-size: 12px; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .2); border: 1px solid rgba(255, 255, 255, .4); color: #fff; }
 .card-body { padding: 24px; display: flex; flex-direction: column; gap: 14px; flex: 1; }
 .card h3 { font-size: 1.22rem; line-height: 1.35; font-weight: 700; }
-.wip { font-style: normal; font-size: .7rem; font-weight: 600; padding: 2px 10px; border-radius: 999px; background: #FFE9D6; color: #9A3F00; vertical-align: middle; margin-inline-start: 6px; }
 .card p { color: var(--ink-2); font-size: 15.5px; line-height: 1.65; }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
 .tags li, .chips li { font-family: var(--mono); font-size: 12.5px; padding: 4px 11px; border-radius: 8px; background: var(--ice); color: var(--blue-d); border: 1px solid var(--line); direction: ltr; }
