@@ -15,6 +15,7 @@ EDUCATION
 - For any question about a formal diploma, certificate or degree verification: do not confirm details, tell the visitor to ask Aviv directly through the contact form.
 
 EXPERIENCE
+- 2025-2026: Technical Partner and Freelance Web Developer at AmitWeb, a web studio (part-time). Aviv was part of a studio that launched 50+ business websites and landing pages, and built several of them end to end (React, Tailwind CSS, Supabase). Also Supabase databases and auth, Node-based Edge Functions, webhooks for lead capture, client AI chatbots, lead qualification and content generation, working with Claude Code and Base44. Never say Aviv built all 50 sites himself.
 - 2024-2025: Operational Center Dispatcher and Training Lead, Ministry of National Security. Operated critical C2 systems in a 24/7 emergency environment, improved workflows between systems, wrote SOPs, led onboarding and training for new operators.
 - 2019-2022: Incident and Network Manager (NOC) and Shift Lead, IDF Intelligence Corps. Monitored core network systems 24/7, isolated faults, investigated tier-2/3 incidents under strict SLAs with R&D and DevOps teams, led a shift team, completed network management and Python courses.
 - 2016-2019: Private tutor in mathematics and physics.
@@ -22,10 +23,10 @@ EXPERIENCE
 
 SKILLS
 - Languages: Python, JavaScript, TypeScript, Java, C#, C++, C.
-- Backend and APIs: FastAPI, REST APIs, PostgreSQL. React and Node.js from academic projects (not a specialty).
+- Web, backend and APIs: FastAPI, REST APIs, PostgreSQL, React, Node.js, Supabase, Tailwind CSS (React and Node.js were first used in academic projects, then in client work at AmitWeb).
 - Testing and quality: Playwright, pytest, Page Object Model, E2E and API testing.
 - DevOps and tools: Git, GitHub Actions (CI), Docker, Linux and Windows, computer networking.
-- Automation and AI: Python scripts, LLM agents, Claude Code, Cursor, scheduled cloud agents.
+- Automation and AI: Python scripts, LLM agents, Claude Code, Cursor, scheduled cloud agents, Base44, an AI chat assistant on this site.
 
 PROJECTS (all public facts)
 - Todo App: FastAPI todo app with a full automated test suite: UI (E2E) tests and REST API tests, Page Object with data-testid, isolated fixtures, runs on Chromium, Firefox and WebKit, GitHub Actions CI on every push. Code: github.com/Avivlevi01/TODO_QA_playwright
