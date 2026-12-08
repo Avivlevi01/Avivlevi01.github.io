@@ -430,3 +430,6 @@ a.link:hover .ic { transform: translate(3px, -3px); }
 .chat-note { margin: 0; padding: 0 14px 10px; font-size: 12px; line-height: 1.4; color: var(--muted); background: var(--white); }
 @media (max-width: 640px) { .chat { inset-block-end: 12px; inset-inline-end: 12px; } .chat-fab span { display: none; } .chat-fab { padding: 13px; } }
 .a5 { background: linear-gradient(135deg, #0B2A7A, #2563EB 55%, #66B7FF); }
+.a6 { background: linear-gradient(135deg, #1B3FA0, #3B82F6 60%, #8BD0FF); }
+.site-links { display: grid; gap: 6px; margin-top: 12px; }
+.site-links .link { font-size: 14.5px; }
